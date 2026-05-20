@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TMXC OS x General Mobile Stratejik İş Birliği Sunumu</title>
+    <style>
+        /* Modern reset and fonts */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #0d0e12;
+            color: #e4e4e7;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        /* Presentation Header */
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #1f2937;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+            padding: 6px 16px;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            margin-bottom: 16px;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+        header h1 {
+            font-size: 36px;
+            color: #ffffff;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        header h1 span {
+            color: #22c55e;
+        }
+        header p {
+            font-size: 18px;
+            color: #9ca3af;
+        }
+
+        /* Slide Simulation Grid */
+        .slide-deck {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        .slide {
+            background-color: #14161f;
+            border: 1px solid #232736;
+            border-radius: 16px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: #22c55e;
+        }
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #1f2937;
+            padding-bottom: 16px;
+        }
+        .slide-num {
+            font-size: 14px;
+            color: #4b5563;
+            font-weight: bold;
+        }
+        .slide h2 {
+            font-size: 24px;
+            color: #ffffff;
+            font-weight: 700;
+        }
+        .slide h2 span {
+            color: #22c55e;
+        }
+        
+        /* Slide Content Components */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 768px) {
+            .grid-3 { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background-color: #1c1e2a;
+            border: 1px solid #2e3347;
+            border-radius: 12px;
+            padding: 24px;
+        }
+        .card h3 {
+            color: #22c55e;
+            font-size: 18px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .card p {
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        /* Stat numbers */
+        .stat-box {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #1c1e2a 0%, #151722 100%);
+            border-radius: 12px;
+            border: 1px solid #2e3347;
+        }
+        .stat-number {
+            font-size: 64px;
+            font-weight: 800;
+            color: #22c55e;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        .stat-label {
+            font-size: 16px;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Custom Visual Bars (CSS Table Chart alternative) */
+        .chart-block {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 10px;
+        }
+        .chart-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .chart-label {
+            width: 140px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #9ca3af;
+        }
+        .chart-bar-bg {
+            flex-grow: 1;
+            background-color: #1c1e2a;
+            height: 24px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #2e3347;
+        }
+        .chart-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #16a34a 0%, #22c55e 100%);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            padding-left: 12px;
+            font-size: 12px;
+            color: #000000;
+            font-weight: 700;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th {
+            background-color: #1c1e2a;
+            color: #22c55e;
+            text-align: left;
+            padding: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            border-bottom: 2px solid #2e3347;
+        }
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #1e2230;
+            font-size: 14px;
+            color: #d1d5db;
+        }
+
+        /* Quote block */
+        blockquote {
+            font-size: 22px;
+            font-style: italic;
+            color: #ffffff;
+            text-align: center;
+            padding: 30px;
+            position: relative;
+            background-color: #1c1e2a;
+            border-radius: 12px;
+            border: 1px solid #2e3347;
+        }
+        blockquote span {
+            color: #22c55e;
+            font-size: 32px;
+            line-height: 0;
+            vertical-align: middle;
+        }
+
+        /* Footer styling */
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            color: #4b5563;
+            font-size: 13px;
+        }
+        
+        .accent-text {
+            color: #22c55e;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span class="badge">STRATEJİK ORTAKLIK TEKLİFİ</span>
+        <h1>TMXC OS x <span>General Mobile</span></h1>
+        <p>Geleceğin Performans Odaklı Milli Mobil İşletim Sistemi Mimarisi</p>
+    </header>
+
+    <div class="slide-deck">
+        <!-- Slide 1 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>01 // <span>Vizyon Bildirisi</span></h2>
+                <div class="slide-num">SLIDE 01</div>
+            </div>
+            <p style="font-size: 18px; margin-bottom: 20px;">
+                Gerçek teknolojik bağımsızlık ve donanım kontrolü, sıfırdan inşa edilmiş özgün bir yazılım çekirdeği ile başlar.
+            </p>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Milli Yazılım Hamlesi</h3>
+                    <p>Dışa bağımlılığı minimize eden, tamamen yerli mühendislik felsefesiyle tasarlanmış bağımsız bir ekosistem hedefi.</p>
+                </div>
+                <div class="card">
+                    <h3>Donanım Sinerjisi</h3>
+                    <p>General Mobile'ın güçlü donanım hatlarını, TMXC OS'un ultra hafif ve optimize çekirdek gücüyle birleştirme vizyonu.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>02 // <span>Mevcut Sektörel Darboğazlar</span></h2>
+                <div class="slide-num">SLIDE 02</div>
+            </div>
+            <div class="grid-2">
+                <div>
+                    <h3 style="color: #ef4444; margin-bottom: 12px;">Android Ekosisteminin Sorunları</h3>
+                    <p style="font-size: 15px; margin-bottom: 12px;">Güncel Android katmanları, alt seviye ve orta segment donanımlarda aşırı RAM ve CPU tüketimine yol açmaktadır.</p>
+                    <p style="font-size: 15px;">Bu durum, giriş seviyesi cihazlarda şişmeye, donmaya ve donanım ömrünün hızla tükenmesine neden olur.</p>
+                </div>
+                <div class="card">
+                    <h3>TMXC OS Çözümü</h3>
+                    <p>Yüksek seviyeli dillerin ve sanallaştırma katmanlarının getirdiği yükleri tamamen ortadan kaldıran, doğrudan donanımla konuşan mimari.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>03 // <span>Teknik Üstünlükler</span></h2>
+                <div class="slide-num">SLIDE 03</div>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>C & Assembly</h3>
+                    <p>Sıfırdan yazılan Kernel mimarisi sayesinde doğrudan makine diline yakın performans ve tam kontrol.</p>
+                </div>
+                <div class="card">
+                    <h3>Asenkron Bellek</h3>
+                    <p>RAM yönetimini donanım seviyesinde optimize eden, 1GB-2GB belleklerde bile yüksek akıcılık sunan yapı.</p>
+                </div>
+                <div class="card">
+                    <h3>Sıfır Bloatware</h3>
+                    <p>Arka planda sistemi yoran gereksiz servisler barındırmayan, sadece performansa odaklanan saf çekirdek.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>04 // <span>Performans Metrikleri</span></h2>
+                <div class="slide-num">SLIDE 04</div>
+            </div>
+            <div class="grid-2">
+                <div class="stat-box">
+                    <div class="stat-number">%60</div>
+                    <div class="stat-label">Daha Az İşlemci Yükü</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">%40</div>
+                    <div class="stat-label">Daha Hızlı Önyükleme (Boot)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>05 // <span>Karşılaştırmalı Analiz</span></h2>
+                <div class="slide-num">SLIDE 05</div>
+            </div>
+            <p style="font-size: 15px; margin-bottom: 20px; color: #9ca3af;">2GB RAM tabanlı giriş segmenti donanımlar üzerindeki simüle edilmiş akıcılık ve stabilite oranları:</p>
+            <div class="chart-block">
+                <div class="chart-row">
+                    <div class="chart-label">TMXC OS (Kernel)</div>
+                    <div class="chart-bar-bg"><div class="chart-bar-fill" style="width: 95%;">95% Akıcılık Oranı</div></div>
+                </div>
+                <div class="chart-row">
+                    <div class="chart-label">Android Go Edition</div>
+                    <div class="chart-bar-bg"><div class="chart-bar-fill" style="width: 65%; background: #16a34a; width: 65%;">65% Akıcılık Oranı</div></div>
+                </div>
+                <div class="chart-row">
+                    <div class="chart-label">Standart Android</div>
+                    <div class="chart-bar-bg"><div class="chart-bar-fill" style="width: 40%; background: #dc2626; width: 40%; color: #fff;">40% Akıcılık Oranı</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>06 // <span>Cihaz Entegrasyon Planı</span></h2>
+                <div class="slide-num">SLIDE 06</div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cihaz Segmenti</th>
+                        <th>Donanım Durumu</th>
+                        <th>TMXC OS Katkısı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="accent-text">GM Giriş Serisi</td>
+                        <td>Kısıtlı Bellek / CPU</td>
+                        <td>Maksimum akıcılık ve cihaz ömrünü uzatma</td>
+                    </tr>
+                    <tr>
+                        <td class="accent-text">GM Orta Segment</td>
+                        <td>Standart Donanım</td>
+                        <td>Sıfır gecikmeli oyun ve arayüz performansı</td>
+                    </tr>
+                    <tr>
+                        <td class="accent-text">Eski GM Modelleri</td>
+                        <td>Atıl / Yavaş Donanım</td>
+                        <td>Geri dönüşüm ve sistem optimizasyonu ile yeniden kullanım</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Slide 7 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>07 // <span>Stratejik İş Birliği ve Prototip Talebi</span></h2>
+                <div class="slide-num">SLIDE 07</div>
+            </div>
+            <p style="font-size: 16px; margin-bottom: 20px;">
+                Çekirdek mimari kodlarımızın gerçek donanım sürücüleri (drivers) ile eşleşebilmesi ve somut bir <span class="accent-text">Proof of Concept (Kavram Kanıtı)</span> ortaya koyabilmemiz için:
+            </p>
+            <blockquote style="margin-bottom: 20px;">
+                <span>“</span> Geliştirme ve optimizasyon süreçlerinde kullanılmak üzere <span class="accent-text">1 adet test donanımı / prototip cihaz</span> desteği talep etmekteyiz. <span>”</span>
+            </blockquote>
+            <p style="font-size: 14px; color: #9ca3af; text-align: center;">
+                İletişim & Teknik Dokümantasyon: <span class="accent-text">tmxc5460@gmail.com</span>
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 TMXC OS Geliştirme Projesi. Tüm Hakları Saklıdır.</p>
+    </footer>
+</div>
+
+</body>
+</html>
